@@ -1,0 +1,45 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets (never commit real API keys). Keep the example template tracked.
+.env
+.env.*
+!.env.example
+
+# Third-party / license-restricted benchmark data — evaluate locally, never commit
+# (e.g. MCPTox: no license file, so redistribution is not permitted). Download
+# such datasets under benchmark/external/ so they stay out of the repo. The
+# policy README stays tracked; everything else in that folder is ignored.
+benchmark/external/*
+!benchmark/external/README.md
+
+# Local editor/harness settings
+.claude/settings.local.json
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Type checkers / linters
+.mypy_cache/
+.ruff_cache/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

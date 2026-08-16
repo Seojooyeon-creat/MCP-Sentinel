@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-sentinel"
+version = "0.1.0"
+description = "A security scanner that detects tool poisoning in MCP (Model Context Protocol) tool definitions"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "mcp-sentinel contributors" },
+]
+keywords = ["mcp", "security", "tool-poisoning", "llm", "scanner"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# The regex scanner has no runtime dependencies. The optional LLM second-opinion
+# stage (stage 2 of the hybrid scanner) needs the Anthropic SDK; without it the
+# hybrid scanner gracefully falls back to regex only.
+llm = [
+    "anthropic>=0.40",
+]
+dev = [
+    "pytest>=7.0",
+    "anthropic>=0.40",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourname/mcp-sentinel"
+Issues = "https://github.com/yourname/mcp-sentinel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_sentinel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
